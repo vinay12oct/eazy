@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: configserver
+  labels:
+    app: configserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: configserver
+  template:
+    metadata:
+      labels:
+        app: configserver
+    spec:
+      containers:
+        - name: account
+          image: vinay12oct/configserver:s20   # Updated tag here
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8071
+          
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: configserver
+  labels:
+    app: configserver
+spec:
+  selector:
+    app: configserver
+  ports:
+    - protocol: TCP
+      port: 8071
+      targetPort: 8071
+  type: LoadBalancer
